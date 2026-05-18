@@ -6,24 +6,23 @@ let board = [
   [null, null, null]
 ];
 
-function checkWinner() {
-  for (let i = 0; i < 3; i++) {
-    if (board[i][0] === board[i][1] && board[i][1] === board[i][2] && board[i][0] !== null) {
-      return board[i][0];
-    }
+function checkWinner(row, col) {
+  const player = board[row][col];
+
+  if (board[row][0] === player && board[row][1] === player && board[row][2] === player) {
+    return player;
   }
 
-  for (let j = 0; j < 3; j++) {
-    if (board[0][j] === board[1][j] && board[1][j] === board[2][j] && board[0][j] !== null) {
-      return board[0][j];
-    }
+  if (board[0][col] === player && board[1][col] === player && board[2][col] === player) {
+    return player;
   }
 
-  if (board[0][0] === board[1][1] && board[1][1] === board[2][2] && board[0][0] !== null) {
-    return board[0][0];
+  if (row === col && board[0][0] === player && board[1][1] === player && board[2][2] === player) {
+    return player;
   }
-  if (board[0][2] === board[1][1] && board[1][1] === board[2][0] && board[0][2] !== null) {
-    return board[0][2];
+
+  if ((row + col === 2) && board[0][2] === player && board[1][1] === player && board[2][0] === player) {
+    return player;
   }
 
   return null;
@@ -42,11 +41,12 @@ function isDraw() {
 
 function click(row, col) {
   if (board[row][col] !== null) return;
-    board[row][col] = players[activePlayer];
-    renderBoard(board);
 
-  const winner = checkWinner();
+  board[row][col] = players[activePlayer];
 
+  renderBoard(board);
+
+  const winner = checkWinner(row, col);
   if (winner) {
     showWinner(activePlayer);
     return;
